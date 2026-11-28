@@ -59,12 +59,14 @@ if(localStorage.getItem('auth')){document.addEventListener('DOMContentLoaded',()
 function openPw(){document.getElementById('pwmodal').style.display='flex';}
 function closePw(){document.getElementById('pwmodal').style.display='none';document.getElementById('perr').textContent='';}
 function changePw(){const u=localStorage.getItem('auth'); if(!u){document.getElementById('perr').textContent='Not logged in';return;} const cur=document.getElementById('cp').value; const n=document.getElementById('np').value; const c=document.getElementById('np2').value; if(getPw(u)!==cur){document.getElementById('perr').textContent='Current password wrong';return;} if(n.length<4){document.getElementById('perr').textContent='Password too short';return;} if(n!==c){document.getElementById('perr').textContent='Passwords do not match';return;} localStorage.setItem('pw_'+u,n); document.getElementById('perr').textContent='Updated'; setTimeout(closePw,800);}
+function logout(){localStorage.removeItem('auth');location.reload();}
 </script>
 <div class="wrap">
 <div class="topbar">
 <div class="brand"><div class="logo">R</div><div><h1>Retail Sales Dashboard</h1><div class="assignment">Major Assignment — Hammad Amjad (Group Leader), Ahsan Khan Khalil, Huzaifa Naveed</div><div class="sub">Adaptive analytics for any CSV dataset</div></div></div>
 <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
-<div class="userchip"><span class="dot"></span><span id="userlabel">Guest</span><button onclick="openPw()" style="margin-left:8px;background:none;border:none;color:var(--accent);cursor:pointer;font-size:12px">Change Password</button></div>
+<div class="userchip"><span class="dot"></span><span id="userlabel">Guest</span><button onclick="openPw()" style="margin-left:8px;background:none;border:none;color:var(--accent);cursor:pointer;font-size:12px">Change Password</button>
+<button onclick="logout()" style="margin-left:8px;background:none;border:none;color:#f87171;cursor:pointer;font-size:12px">Logout</button></div>
 </div>
 <div class="filters">
 <label>Dataset (CSV)<input type="file" id="file" accept=".csv"></label>
