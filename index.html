@@ -42,20 +42,32 @@ option{background-color:#18223a;color:#e6ecf5}
 .loginbox button:hover{filter:brightness(1.08)}
 #err{color:#f87171;margin-top:8px;font-size:13px;min-height:16px}
 </style></head><body>
-<div id="login"><div class="loginbox">
+<div id="pwmodal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1100;align-items:center;justify-content:center">
+<div class="loginbox"><h2>Change Password</h2>
+<input id="cp" type="password" placeholder="Current password">
+<input id="np" type="password" placeholder="New password">
+<input id="np2" type="password" placeholder="Confirm new password">
+<button onclick="changePw()">Update</button>
+<div id="perr" style="color:#f87171;margin-top:8px;font-size:13px"></div>
+<button onclick="closePw()" style="margin-top:8px;background:none;border:none;color:var(--muted);cursor:pointer">Cancel</button>
+</div></div>
 <h2>Welcome back</h2><div class="hint">Sign in to access the dashboard</div>
 <input id="u" placeholder="Username"><input id="p" type="password" placeholder="Password">
 <button onclick="doLogin()">Sign In</button><div id="err"></div></div></div>
 <script>
 const USERS={"hammadamjad":"15955","ahsan khan":"17183","huzaifa khan":"17151"};
-function doLogin(){const u=document.getElementById('u').value.trim().toLowerCase();const p=document.getElementById('p').value; if(USERS[u]&&USERS[u]===p){localStorage.setItem('auth',u);document.getElementById('login').style.display='none';document.getElementById('userlabel').textContent=u;}else{document.getElementById('err').textContent='Invalid credentials';}}
+function getPw(u){return localStorage.getItem('pw_'+u) || USERS[u];}
+function doLogin(){const u=document.getElementById('u').value.trim().toLowerCase();const p=document.getElementById('p').value; if(getPw(u)&&getPw(u)===p){localStorage.setItem('auth',u);document.getElementById('login').style.display='none';document.getElementById('userlabel').textContent=u;}else{document.getElementById('err').textContent='Invalid credentials';}}
 if(localStorage.getItem('auth')){document.addEventListener('DOMContentLoaded',()=>{const l=document.getElementById('login'); if(l) l.style.display='none';const ul=document.getElementById('userlabel'); if(ul) ul.textContent=localStorage.getItem('auth');});}
+function openPw(){document.getElementById('pwmodal').style.display='flex';}
+function closePw(){document.getElementById('pwmodal').style.display='none';document.getElementById('perr').textContent='';}
+function changePw(){const u=localStorage.getItem('auth'); if(!u){document.getElementById('perr').textContent='Not logged in';return;} const cur=document.getElementById('cp').value; const n=document.getElementById('np').value; const c=document.getElementById('np2').value; if(getPw(u)!==cur){document.getElementById('perr').textContent='Current password wrong';return;} if(n.length<4){document.getElementById('perr').textContent='Password too short';return;} if(n!==c){document.getElementById('perr').textContent='Passwords do not match';return;} localStorage.setItem('pw_'+u,n); document.getElementById('perr').textContent='Updated'; setTimeout(closePw,800);}
 </script>
 <div class="wrap">
 <div class="topbar">
 <div class="brand"><div class="logo">R</div><div><h1>Retail Sales Dashboard</h1><div class="assignment">Major Assignment — Hammad Amjad (Group Leader), Ahsan Khan Khalil, Huzaifa Naveed</div><div class="sub">Adaptive analytics for any CSV dataset</div></div></div>
 <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
-<div class="userchip"><span class="dot"></span><span id="userlabel">Guest</span></div>
+<div class="userchip"><span class="dot"></span><span id="userlabel">Guest</span><button onclick="openPw()" style="margin-left:8px;background:none;border:none;color:var(--accent);cursor:pointer;font-size:12px">Change Password</button></div>
 </div>
 <div class="filters">
 <label>Dataset (CSV)<input type="file" id="file" accept=".csv"></label>
