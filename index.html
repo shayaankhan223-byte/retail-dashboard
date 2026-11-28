@@ -55,7 +55,7 @@ option{background-color:#18223a;color:#e6ecf5}
 <input id="u" placeholder="Username"><input id="p" type="password" placeholder="Password">
 <button onclick="doLogin()">Sign In</button><div id="err"></div></div></div>
 <script>
-const USERS={"hammadamjad":"15955","ahsan khan":"17183","huzaifa khan":"17151","huzaifa naveed":"17151"};
+const USERS={"hammadamjad":"15955","ahsan khan":"17183","huzaifa khan":"17151"};
 function getPw(u){return localStorage.getItem('pw_'+u) || USERS[u];}
 function doLogin(){const u=document.getElementById('u').value.trim().toLowerCase();const p=document.getElementById('p').value; if(getPw(u)&&getPw(u)===p){localStorage.setItem('auth',u);document.getElementById('login').style.display='none';document.getElementById('userlabel').textContent=u;}else{document.getElementById('err').textContent='Invalid credentials';}}
 if(localStorage.getItem('auth')){document.addEventListener('DOMContentLoaded',()=>{const l=document.getElementById('login'); if(l) l.style.display='none';const ul=document.getElementById('userlabel'); if(ul) ul.textContent=localStorage.getItem('auth');});}
