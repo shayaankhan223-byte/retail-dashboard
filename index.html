@@ -42,6 +42,15 @@ option{background-color:#18223a;color:#e6ecf5}
 .loginbox button:hover{filter:brightness(1.08)}
 #err{color:#f87171;margin-top:8px;font-size:13px;min-height:16px}
 </style></head><body>
+<div id="login">
+<div class="loginbox">
+<h2>Sign in</h2>
+<div class="hint">Enter your username and password to continue</div>
+<input id="u" type="text" placeholder="Username" autocomplete="username">
+<input id="p" type="password" placeholder="Password" autocomplete="current-password">
+<button onclick="doLogin()">Login</button>
+<div id="err"></div>
+</div></div>
 <div id="pwmodal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1100;align-items:center;justify-content:center">
 <div class="loginbox"><h2>Change Password</h2>
 <input id="cp" type="password" placeholder="Current password">
