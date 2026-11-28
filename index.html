@@ -59,7 +59,7 @@ if(localStorage.getItem('auth')){document.addEventListener('DOMContentLoaded',()
 function openPw(){document.getElementById('pwmodal').style.display='flex';}
 function closePw(){document.getElementById('pwmodal').style.display='none';document.getElementById('perr').textContent='';}
 function changePw(){const u=localStorage.getItem('auth'); if(!u){document.getElementById('perr').textContent='Not logged in';return;} const cur=document.getElementById('cp').value; const n=document.getElementById('np').value; const c=document.getElementById('np2').value; if(getPw(u)!==cur){document.getElementById('perr').textContent='Current password wrong';return;} if(n.length<4){document.getElementById('perr').textContent='Password too short';return;} if(n!==c){document.getElementById('perr').textContent='Passwords do not match';return;} localStorage.setItem('pw_'+u,n); document.getElementById('perr').textContent='Updated'; setTimeout(closePw,800);}
-function logout(){localStorage.removeItem('auth');location.reload();}
+function logout(){localStorage.removeItem('auth');alert('Logged out');location.reload();}
 </script>
 <div class="wrap">
 <div class="topbar">
