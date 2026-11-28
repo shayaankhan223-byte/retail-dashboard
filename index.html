@@ -9,6 +9,7 @@ html,body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(
 body{background:radial-gradient(1200px 600px at 20% -10%,#1e2a4a 0%,transparent 60%),radial-gradient(900px 500px at 90% 10%,#0e2a3a 0%,transparent 55%),var(--bg)}
 .wrap{max-width:1320px;margin:0 auto;padding:28px 24px 40px}
 .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:16px;flex-wrap:wrap}
+.bismillah{font-size:20px;font-weight:600;color:#fbbf24;text-align:center;flex:1;min-width:200px}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:700;color:#fff;box-shadow:0 8px 24px rgba(59,130,246,.35)}
 .brand h1{font-size:20px;font-weight:700;letter-spacing:-.3px}
@@ -53,6 +54,7 @@ if(localStorage.getItem('auth')){document.addEventListener('DOMContentLoaded',()
 <div class="wrap">
 <div class="topbar">
 <div class="brand"><div class="logo">R</div><div><h1>Retail Sales Dashboard</h1><div class="assignment">Major Assignment — Hammad Amjad (Group Leader), Ahsan Khan Khalil, Huzaifa Naveed</div><div class="sub">Adaptive analytics for any CSV dataset</div></div></div>
+<div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
 <div class="userchip"><span class="dot"></span><span id="userlabel">Guest</span></div>
 </div>
 <div class="filters">
