@@ -73,6 +73,7 @@ if(localStorage.getItem('auth')){document.addEventListener('DOMContentLoaded',()
 <div class="card"><h3>By Category</h3><canvas id="c1"></canvas></div>
 <div class="card"><h3>By Group</h3><canvas id="c2"></canvas></div>
 <div class="card full"><h3>Trend over time</h3><canvas id="c3"></canvas></div>
+<div class="card full"><h3>Top 5 by value</h3><canvas id="c4"></canvas></div>
 </div>
 </div>
 <script>
@@ -119,6 +120,9 @@ function update(){
   const ml=Object.keys(gm).sort();
   if(charts.c3) charts.c3.destroy();
   charts.c3=new Chart(document.getElementById('c3'),{type:'line',data:{labels:ml,datasets:[{label:valueCol||'value',data:ml.map(k=>gm[k]),borderColor:'#22d3ee',backgroundColor:'rgba(34,211,238,.12)',fill:true,tension:.35,pointRadius:3}]},options:{responsive:true,plugins:{legend:{display:false},title:{display:false}}}});
+  const top5=Object.entries(g1).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  if(charts.c4) charts.c4.destroy();
+  charts.c4=new Chart(document.getElementById('c4'),{type:'bar',data:{labels:top5.map(x=>x[0]),datasets:[{label:valueCol||'value',data:top5.map(x=>x[1]),backgroundColor:'#a855f7',borderRadius:6}]},options:{indexAxis:'y',responsive:true,plugins:{legend:{display:false},title:{display:false}}}});
 }
 document.getElementById('file').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
