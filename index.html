@@ -51,9 +51,6 @@ option{background-color:#18223a;color:#e6ecf5}
 <div id="perr" style="color:#f87171;margin-top:8px;font-size:13px"></div>
 <button onclick="closePw()" style="margin-top:8px;background:none;border:none;color:var(--muted);cursor:pointer">Cancel</button>
 </div></div>
-<h2>Welcome back</h2><div class="hint">Sign in to access the dashboard</div>
-<input id="u" placeholder="Username"><input id="p" type="password" placeholder="Password">
-<button onclick="doLogin()">Sign In</button><div id="err"></div></div></div>
 <script>
 const USERS={"hammadamjad":"15955","ahsan khan":"17183","huzaifa khan":"17151","huzaifa naveed":"17151"};
 function getPw(u){return localStorage.getItem('pw_'+u) || USERS[u];}
